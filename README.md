@@ -1,4 +1,4 @@
-# 心雨的观星笔记 · Xinyu's Stargazing Notes
+# xinyu的观测笔记 · Xinyu's Observation Notes
 
 这是一个纯静态的个人天文观星与摄影归档主页，按**观测日期**分组记录每一次抬头仰望夜空的土星、月球与深空作品。可直接双击本地预览，也可零配置部署到 **GitHub Pages**。
 
@@ -39,7 +39,7 @@ xinyu-stargazing-notes/
 cd xinyu-stargazing-notes
 git init
 git add .
-git commit -m "init: 心雨的观星笔记"
+git commit -m "init: xinyu的观测笔记"
 git branch -M main
 git remote add origin https://github.com/xinyuccc/xinyu-stargazing-notes.git
 git push -u origin main
