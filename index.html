@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>心雨的观星笔记 · Xinyu's Stargazing Notes</title>
+  <meta name="description" content="心雨的个人观星日志与深空/行星摄影档案——按观测日期记录每一次抬头仰望夜空的星光与月影。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 柔和星空背景画布 -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- 顶部极简导航 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <span class="brand-title">心雨的观星笔记</span>
+          <span class="brand-sub">XINYU'S STARGAZING LOG</span>
+        </span>
+      </a>
+      <nav class="header-actions" aria-label="快捷功能">
+        <a href="#archive" class="nav-link">观测日志</a>
+        <button type="button" class="btn-ghost" id="openGuideBtn">
+          <span aria-hidden="true">+</span> 记录新的一夜
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero 首屏 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">PERSONAL OBSERVATORY · EST. 2026</p>
+          <h1 class="hero-title">心雨的观星笔记</h1>
+          <p class="hero-lead">
+            在城市阳台的暮色与寒风里，架起望远镜与手机，把每一次抬头仰望到的月海环形山与土星光环，按夜色与日期温柔归档。
+          </p>
+          <div class="hero-stats" id="heroStats" aria-label="观测统计">
+            <!-- JS 动态填充 -->
+          </div>
+        </div>
+
+        <div class="hero-spotlight">
+          <div class="spotlight-frame" id="heroSpotlight">
+            <!-- JS 填充最新一夜的高亮双图预览 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 吸顶日期轴与天体筛选栏 -->
+    <div class="control-bar-wrap" id="archive">
+      <div class="container control-bar">
+        <div class="date-nav" id="dateNav" aria-label="按日期跳转或筛选">
+          <!-- JS 动态生成日期胶囊 -->
+        </div>
+        <div class="filter-pills" id="filterPills" role="group" aria-label="按天体类别筛选">
+          <button type="button" class="pill active" data-filter="all">全部作品</button>
+          <button type="button" class="pill" data-filter="saturn">土星</button>
+          <button type="button" class="pill" data-filter="moon">月球</button>
+          <button type="button" class="pill" data-filter="scene">观测现场</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 按日期分组的观星日志主体 -->
+    <section class="logs-section">
+      <div class="container" id="logsContainer">
+        <!-- JS 从 window.OBSERVATION_LOGS 渲染每一天的观星日志 -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">✦ 心雨的观星笔记 · Xinyu's Stargazing Notes</p>
+      <p class="footer-note">纯静态本地与 GitHub Pages 双适配 · 数据按日期归档于 <code>data/observations.js</code></p>
+    </div>
+  </footer>
+
+  <!-- 全屏高清看图 Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lightbox-backdrop" id="lbBackdrop"></div>
+    <div class="lightbox-shell">
+      <button type="button" class="lb-close" id="lbClose" aria-label="关闭大图">✕</button>
+      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+
+      <div class="lb-stage" id="lbStage">
+        <img id="lbImage" src="" alt="" draggable="false" />
+        <div class="lb-zoom-hint" id="lbZoomHint">点击图片放大 2× · 滚轮或拖拽细节</div>
+      </div>
+
+      <aside class="lb-sidebar">
+        <div class="lb-badge-row">
+          <span class="lb-date" id="lbDate"></span>
+          <span class="lb-cat" id="lbCat"></span>
+        </div>
+        <h2 class="lb-title" id="lbTitle"></h2>
+        <p class="lb-subtitle" id="lbSubtitle"></p>
+        <p class="lb-note" id="lbNote"></p>
+
+        <dl class="lb-meta" id="lbMeta"></dl>
+
+        <div class="lb-actions">
+          <button type="button" class="btn-secondary" id="lbZoomBtn">放大 2×</button>
+          <a class="btn-primary" id="lbDownload" href="#" download>保存原图</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 「记录新的一夜」快捷扩展指引弹窗 -->
+  <div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+    <div class="modal-backdrop" id="guideBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="guideTitle">如何新增一天的观星记录</h2>
+        <button type="button" class="modal-close" id="guideClose" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <ol class="guide-steps">
+          <li>在 <code>assets/</code> 下新建当天日期文件夹，例如 <code>assets/2026-12-20/</code>，放入挑好的成片。</li>
+          <li>打开 <code>data/observations.js</code>，在 <code>window.OBSERVATION_LOGS</code> 数组最前面粘贴下面的模板并修改内容。</li>
+          <li>刷新页面即可看到新的一天自动出现在顶部日期轴与最新观星日志中，随后直接 <code>git push</code> 到 GitHub Pages 即可同步上线。</li>
+        </ol>
+        <div class="code-box-wrap">
+          <button type="button" class="btn-copy" id="copyTemplateBtn">复制模板</button>
+          <pre class="code-box" id="templateCode"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/observations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
